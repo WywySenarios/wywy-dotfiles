@@ -1,0 +1,10 @@
+---
+gnome_multitasking_user: "{{ ansible_user_id }}"
+
+gnome_multitasking_settings:
+  - key: /org/gnome/desktop/interface/enable-hot-corners
+    value: "false"
+  - key: /org/gnome/mutter/dynamic-workspaces
+    value: "false"
+  - key: /org/gnome/desktop/wm/preferences/num-workspaces
+    value: "1"

@@ -1,0 +1,19 @@
+---
+- name: Require a non-root operator account
+  ansible.builtin.assert:
+    that:
+      - gnome_multitasking_user not in ['', 'root']
+    fail_msg: >-
+      Refusing to write GNOME multitasking settings for
+      "{{ gnome_multitasking_user }}". Run the playbook as the operator user,
+      or set gnome_multitasking_user.
+    quiet: true
+
+- name: Configure multitasking
+  community.general.dconf:
+    key: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+  loop: "{{ gnome_multitasking_settings }}"
+  loop_control:
+    label: "{{ item.key }}"

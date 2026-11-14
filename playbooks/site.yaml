@@ -21,3 +21,4 @@
     - proxmox_repo
     - binaries
     - disable_suspend
+    - gnome_multitasking
