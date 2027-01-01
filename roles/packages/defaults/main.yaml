@@ -9,6 +9,7 @@ packages_required:
   - docker-ce
   - docker-ce-cli
   - firefox-esr
+  - make
   - openssl
   - vim
   - xorriso
@@ -22,6 +23,8 @@ packages_path_links:
     src: /usr/bin/curl
   - name: htpasswd
     src: /usr/bin/htpasswd
+  - name: make
+    src: /usr/bin/make
   - name: openssl
     src: /usr/bin/openssl
   - name: vim
